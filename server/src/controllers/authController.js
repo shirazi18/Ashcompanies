@@ -25,4 +25,27 @@ const getMe = asyncHandler(async (req, res) => {
   res.json({ admin: req.admin });
 });
 
-module.exports = { login, getMe };
+const changePassword = asyncHandler(async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({ message: 'Current and new password are required' });
+  }
+
+  if (newPassword.length < 8) {
+    return res.status(400).json({ message: 'New password must be at least 8 characters' });
+  }
+
+  const admin = await Admin.findById(req.admin._id);
+
+  if (!(await admin.comparePassword(currentPassword))) {
+    return res.status(401).json({ message: 'Current password is incorrect' });
+  }
+
+  admin.passwordHash = await Admin.hashPassword(newPassword);
+  await admin.save();
+
+  res.json({ message: 'Password updated' });
+});
+
+module.exports = { login, getMe, changePassword };

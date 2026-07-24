@@ -10,6 +10,7 @@ const navItems = [
   { to: '/admin/team', label: 'Team' },
   { to: '/admin/social', label: 'Social Links' },
   { to: '/admin/messages', label: 'Messages' },
+  { to: '/admin/settings', label: 'Settings' },
 ];
 
 function AdminLayout() {

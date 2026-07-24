@@ -26,6 +26,7 @@ import EventForm from '../admin/pages/EventsAdmin/EventForm';
 import TeamAdmin from '../admin/pages/TeamAdmin/TeamAdmin';
 import TeamForm from '../admin/pages/TeamAdmin/TeamForm';
 import SocialAdmin from '../admin/pages/SocialAdmin/SocialAdmin';
+import Settings from '../admin/pages/Settings/Settings';
 
 function AppRouter() {
   return (
@@ -68,6 +69,7 @@ function AppRouter() {
               <Route path="team/:id/edit" element={<TeamForm />} />
 
               <Route path="social" element={<SocialAdmin />} />
+              <Route path="settings" element={<Settings />} />
             </Route>
           </Route>
         </Routes>

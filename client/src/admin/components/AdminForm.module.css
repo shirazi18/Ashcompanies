@@ -65,6 +65,11 @@
   color: #b91c1c;
 }
 
+.success {
+  font-size: var(--fs-sm);
+  color: #15803d;
+}
+
 .actions {
   display: flex;
   gap: var(--space-2);
