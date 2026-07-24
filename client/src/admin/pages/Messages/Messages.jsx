@@ -20,6 +20,7 @@ function Messages() {
 
   async function handleDelete(id, event) {
     event.stopPropagation();
+    if (!window.confirm('Delete this message? This cannot be undone.')) return;
     await deleteContactMessage(id);
     if (activeId === id) setActiveId(null);
     refetch();

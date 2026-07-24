@@ -16,6 +16,12 @@ const navItems = [
 function AdminLayout() {
   const { admin, logout } = useAuth();
 
+  function handleLogout() {
+    if (window.confirm('Log out of the admin panel?')) {
+      logout();
+    }
+  }
+
   return (
     <div className={styles.wrap}>
       <aside className={styles.sidebar}>
@@ -37,7 +43,7 @@ function AdminLayout() {
       <div className={styles.main}>
         <header className={styles.topbar}>
           <span className={styles.adminName}>{admin?.name}</span>
-          <button type="button" className={styles.logoutBtn} onClick={logout}>
+          <button type="button" className={styles.logoutBtn} onClick={handleLogout}>
             Log Out
           </button>
         </header>
