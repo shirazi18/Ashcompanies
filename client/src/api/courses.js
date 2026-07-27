@@ -1,4 +1,6 @@
-import axiosClient from './axiosClient';
+import axiosClient, { API_BASE_URL } from './axiosClient';
+
+export const getCourseMaterialUrl = (slug) => `${API_BASE_URL}/courses/${slug}/material`;
 
 export const getCourses = (params = {}) => axiosClient.get('/courses', { params }).then((res) => res.data);
 

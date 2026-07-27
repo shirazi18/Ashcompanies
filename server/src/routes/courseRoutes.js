@@ -4,6 +4,7 @@ const {
   getCourses,
   getAllCoursesAdmin,
   getCourseBySlug,
+  getCourseMaterial,
   createCourse,
   updateCourse,
   deleteCourse,
@@ -14,6 +15,7 @@ const router = express.Router();
 
 router.get('/', getCourses);
 router.get('/admin', verifyJWT, getAllCoursesAdmin);
+router.get('/:slug/material', getCourseMaterial);
 router.get('/:slug', getCourseBySlug);
 router.post('/', verifyJWT, createCourse);
 router.put('/:id', verifyJWT, updateCourse);

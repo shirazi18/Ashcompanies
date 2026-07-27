@@ -5,6 +5,7 @@ import styles from './AdminLayout.module.css';
 const navItems = [
   { to: '/admin', label: 'Dashboard', end: true },
   { to: '/admin/courses', label: 'Courses' },
+  { to: '/admin/guides', label: 'PDF Guides' },
   { to: '/admin/news', label: 'News' },
   { to: '/admin/events', label: 'Events' },
   { to: '/admin/team', label: 'Team' },

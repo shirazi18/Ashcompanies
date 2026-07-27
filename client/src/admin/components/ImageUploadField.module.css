@@ -18,6 +18,13 @@
   border: 1px solid var(--color-border);
 }
 
+.fileLink {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-accent);
+  word-break: break-all;
+}
+
 .input {
   font-size: var(--fs-sm);
 }

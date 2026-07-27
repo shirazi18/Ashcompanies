@@ -7,7 +7,7 @@ import FAQAccordion from '../../components/courses/FAQAccordion';
 import EmptyState from '../../components/common/EmptyState';
 import Loader from '../../components/common/Loader';
 import useFetch from '../../hooks/useFetch';
-import { getCourseBySlug } from '../../api/courses';
+import { getCourseBySlug, getCourseMaterialUrl } from '../../api/courses';
 import styles from './CourseDetails.module.css';
 
 function CourseDetails() {
@@ -117,6 +117,22 @@ function CourseDetails() {
                 Buy on {course.salesPlatform}
               </Button>
             </div>
+
+            {course.materialPdf?.url && (
+              <div className={styles.instructorCard}>
+                <h3 className={styles.instructorName}>Course Material</h3>
+                <p className={styles.instructorBio}>Download the accompanying PDF for this course.</p>
+                <Button
+                  href={getCourseMaterialUrl(course.slug)}
+                  variant="secondary"
+                  size="sm"
+                  className={styles.fullWidth}
+                  target="_self"
+                >
+                  Download PDF
+                </Button>
+              </div>
+            )}
           </aside>
         </div>
       </section>

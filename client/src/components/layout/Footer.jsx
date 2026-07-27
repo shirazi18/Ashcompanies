@@ -20,6 +20,7 @@ function Footer() {
           <h3 className={styles.colTitle}>Explore</h3>
           <Link to="/about">About Us</Link>
           <Link to="/courses">Video Courses</Link>
+          <Link to="/guides">PDF Guides</Link>
           <Link to="/news">News</Link>
           <Link to="/events">Events</Link>
         </div>

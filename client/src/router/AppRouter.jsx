@@ -4,6 +4,8 @@ import Home from '../pages/Home/Home';
 import About from '../pages/About/About';
 import Courses from '../pages/Courses/Courses';
 import CourseDetails from '../pages/CourseDetails/CourseDetails';
+import Guides from '../pages/Guides/Guides';
+import GuideDetails from '../pages/GuideDetails/GuideDetails';
 import News from '../pages/News/News';
 import NewsDetails from '../pages/NewsDetails/NewsDetails';
 import Events from '../pages/Events/Events';
@@ -27,6 +29,8 @@ import TeamAdmin from '../admin/pages/TeamAdmin/TeamAdmin';
 import TeamForm from '../admin/pages/TeamAdmin/TeamForm';
 import SocialAdmin from '../admin/pages/SocialAdmin/SocialAdmin';
 import Settings from '../admin/pages/Settings/Settings';
+import GuidesAdmin from '../admin/pages/GuidesAdmin/GuidesAdmin';
+import GuideForm from '../admin/pages/GuidesAdmin/GuideForm';
 
 function AppRouter() {
   return (
@@ -38,6 +42,8 @@ function AppRouter() {
             <Route path="/about" element={<About />} />
             <Route path="/courses" element={<Courses />} />
             <Route path="/courses/:slug" element={<CourseDetails />} />
+            <Route path="/guides" element={<Guides />} />
+            <Route path="/guides/:slug" element={<GuideDetails />} />
             <Route path="/news" element={<News />} />
             <Route path="/news/:slug" element={<NewsDetails />} />
             <Route path="/events" element={<Events />} />
@@ -55,6 +61,10 @@ function AppRouter() {
               <Route path="courses" element={<CoursesAdmin />} />
               <Route path="courses/new" element={<CourseForm />} />
               <Route path="courses/:id/edit" element={<CourseForm />} />
+
+              <Route path="guides" element={<GuidesAdmin />} />
+              <Route path="guides/new" element={<GuideForm />} />
+              <Route path="guides/:id/edit" element={<GuideForm />} />
 
               <Route path="news" element={<NewsAdmin />} />
               <Route path="news/new" element={<NewsForm />} />

@@ -8,6 +8,15 @@ const imageSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const fileSchema = new mongoose.Schema(
+  {
+    url: { type: String, required: true },
+    publicId: { type: String },
+    filename: { type: String },
+  },
+  { _id: false }
+);
+
 const curriculumSectionSchema = new mongoose.Schema(
   {
     sectionTitle: { type: String, required: true },
@@ -39,6 +48,7 @@ const courseSchema = new mongoose.Schema(
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
     coverImage: { type: imageSchema, required: true },
     promoVideoUrl: { type: String },
+    materialPdf: { type: fileSchema },
     shortDescription: { type: String, required: true },
     fullDescription: { type: String, required: true },
     category: { type: String, required: true },

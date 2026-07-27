@@ -6,6 +6,7 @@ const navLinks = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About Us' },
   { to: '/courses', label: 'Courses' },
+  { to: '/guides', label: 'Guides' },
   { to: '/news', label: 'News' },
   { to: '/events', label: 'Events' },
   { to: '/contact', label: 'Contact' },

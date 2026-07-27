@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import Button from '../../../components/common/Button';
 import Loader from '../../../components/common/Loader';
 import ImageUploadField from '../../components/ImageUploadField';
+import FileUploadField from '../../components/FileUploadField';
 import { getAllCoursesAdmin, createCourse, updateCourse } from '../../../api/courses';
 import formStyles from '../../components/AdminForm.module.css';
 
@@ -12,6 +13,7 @@ const emptyForm = {
   title: '',
   coverImage: null,
   promoVideoUrl: '',
+  materialPdf: null,
   shortDescription: '',
   fullDescription: '',
   category: '',
@@ -175,6 +177,12 @@ function CourseForm() {
           <span className={formStyles.label}>Promo Video URL (optional)</span>
           <input name="promoVideoUrl" value={form.promoVideoUrl} onChange={handleChange} className={formStyles.input} />
         </label>
+
+        <FileUploadField
+          label="Course Material (PDF, optional)"
+          value={form.materialPdf}
+          onChange={(file) => setForm((prev) => ({ ...prev, materialPdf: file }))}
+        />
 
         <label className={formStyles.field}>
           <span className={formStyles.label}>Short Description</span>

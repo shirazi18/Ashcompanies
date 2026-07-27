@@ -42,6 +42,27 @@ const getCourseBySlug = asyncHandler(async (req, res) => {
   res.json(course);
 });
 
+const getCourseMaterial = asyncHandler(async (req, res) => {
+  const course = await Course.findOne({ slug: req.params.slug, isPublished: true });
+
+  if (!course || !course.materialPdf?.url) {
+    return res.status(404).json({ message: 'Course material not found' });
+  }
+
+  const upstream = await fetch(course.materialPdf.url);
+
+  if (!upstream.ok) {
+    return res.status(502).json({ message: 'Could not fetch course material' });
+  }
+
+  const filename = course.materialPdf.filename || `${course.slug}.pdf`;
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+
+  const buffer = Buffer.from(await upstream.arrayBuffer());
+  res.send(buffer);
+});
+
 const createCourse = asyncHandler(async (req, res) => {
   const slug = await uniqueSlug(req.body.title);
   const course = await Course.create({ ...req.body, slug });
@@ -91,6 +112,7 @@ module.exports = {
   getCourses,
   getAllCoursesAdmin,
   getCourseBySlug,
+  getCourseMaterial,
   createCourse,
   updateCourse,
   deleteCourse,
