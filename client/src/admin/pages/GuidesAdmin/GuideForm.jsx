@@ -7,18 +7,77 @@ import FileUploadField from '../../components/FileUploadField';
 import { getAllGuidesAdmin, createGuide, updateGuide } from '../../../api/guides';
 import formStyles from '../../components/AdminForm.module.css';
 
+const emptyVersion = { price: '', purchaseLinks: [{ platform: '', url: '' }] };
+
 const emptyForm = {
   title: '',
   coverImage: null,
-  shortDescription: '',
+  category: '',
+  language: 'English',
   fullDescription: '',
   previewFile: null,
-  price: 0,
-  currency: 'USD',
-  salesPlatform: '',
-  externalUrl: '',
+  shortVersion: { ...emptyVersion, purchaseLinks: [{ platform: '', url: '' }] },
+  longVersion: { ...emptyVersion, purchaseLinks: [{ platform: '', url: '' }] },
   isPublished: true,
 };
+
+function VersionFields({ label, version, onChange }) {
+  function handlePriceChange(event) {
+    onChange({ ...version, price: event.target.value });
+  }
+
+  function handleLinkChange(index, field, value) {
+    const links = [...version.purchaseLinks];
+    links[index] = { ...links[index], [field]: value };
+    onChange({ ...version, purchaseLinks: links });
+  }
+
+  function addLink() {
+    onChange({ ...version, purchaseLinks: [...version.purchaseLinks, { platform: '', url: '' }] });
+  }
+
+  function removeLink(index) {
+    onChange({ ...version, purchaseLinks: version.purchaseLinks.filter((_, i) => i !== index) });
+  }
+
+  return (
+    <div className={formStyles.repeatBlock}>
+      <span className={formStyles.label}>{label}</span>
+      <input
+        type="number"
+        min="0"
+        placeholder="Price (USD) — leave empty if this version isn't offered"
+        value={version.price}
+        onChange={handlePriceChange}
+        className={formStyles.input}
+      />
+
+      <span className={formStyles.hint}>Sales links (one per platform)</span>
+      {version.purchaseLinks.map((link, index) => (
+        <div key={index} className={formStyles.repeatRow}>
+          <input
+            placeholder="Platform (e.g. Hotmart)"
+            value={link.platform}
+            onChange={(e) => handleLinkChange(index, 'platform', e.target.value)}
+            className={formStyles.input}
+          />
+          <input
+            placeholder="URL"
+            value={link.url}
+            onChange={(e) => handleLinkChange(index, 'url', e.target.value)}
+            className={formStyles.input}
+          />
+          <button type="button" className={formStyles.removeBtn} onClick={() => removeLink(index)}>
+            Remove
+          </button>
+        </div>
+      ))}
+      <button type="button" className={formStyles.addBtn} onClick={addLink}>
+        + Add sales link
+      </button>
+    </div>
+  );
+}
 
 function GuideForm() {
   const { id } = useParams();
@@ -33,7 +92,21 @@ function GuideForm() {
     if (!isEdit) return;
     getAllGuidesAdmin().then((guides) => {
       const guide = guides.find((g) => g._id === id);
-      if (guide) setForm(guide);
+      if (guide) {
+        setForm({
+          ...guide,
+          category: guide.category || '',
+          language: guide.language || 'English',
+          shortVersion: {
+            price: guide.shortVersion?.price ?? '',
+            purchaseLinks: guide.shortVersion?.purchaseLinks?.length ? guide.shortVersion.purchaseLinks : [{ platform: '', url: '' }],
+          },
+          longVersion: {
+            price: guide.longVersion?.price ?? '',
+            purchaseLinks: guide.longVersion?.purchaseLinks?.length ? guide.longVersion.purchaseLinks : [{ platform: '', url: '' }],
+          },
+        });
+      }
       setLoading(false);
     });
   }, [id, isEdit]);
@@ -41,6 +114,18 @@ function GuideForm() {
   function handleChange(event) {
     const { name, value, type, checked } = event.target;
     setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+  }
+
+  function buildVersionPayload(version) {
+    // Explicitly null (not undefined) so the backend clears any previously
+    // saved version instead of leaving it untouched — undefined gets
+    // dropped by JSON.stringify and would silently keep the old value.
+    if (version.price === '' || version.price === null || version.price === undefined) return null;
+
+    return {
+      price: Number(version.price),
+      purchaseLinks: version.purchaseLinks.filter((link) => link.platform.trim() && link.url.trim()),
+    };
   }
 
   async function handleSubmit(event) {
@@ -51,10 +136,18 @@ function GuideForm() {
       return;
     }
 
+    const shortVersion = buildVersionPayload(form.shortVersion);
+    const longVersion = buildVersionPayload(form.longVersion);
+
+    if (!shortVersion && !longVersion) {
+      setError('Please set a price for at least one version (Short or Long)');
+      return;
+    }
+
     setSubmitting(true);
     setError('');
 
-    const payload = { ...form, price: Number(form.price) };
+    const payload = { ...form, shortVersion, longVersion };
 
     try {
       if (isEdit) {
@@ -87,17 +180,29 @@ function GuideForm() {
           <input name="title" required value={form.title} onChange={handleChange} className={formStyles.input} />
         </label>
 
-        <label className={formStyles.field}>
-          <span className={formStyles.label}>Short Description</span>
-          <textarea
-            name="shortDescription"
-            rows={2}
-            required
-            value={form.shortDescription}
-            onChange={handleChange}
-            className={formStyles.textarea}
-          />
-        </label>
+        <div className={formStyles.row}>
+          <label className={formStyles.field}>
+            <span className={formStyles.label}>Category</span>
+            <input
+              name="category"
+              placeholder="e.g. Business, Marketing, Design"
+              value={form.category}
+              onChange={handleChange}
+              className={formStyles.input}
+            />
+          </label>
+          <label className={formStyles.field}>
+            <span className={formStyles.label}>Language</span>
+            <input
+              name="language"
+              required
+              placeholder="e.g. English, Turkish, German..."
+              value={form.language}
+              onChange={handleChange}
+              className={formStyles.input}
+            />
+          </label>
+        </div>
 
         <label className={formStyles.field}>
           <span className={formStyles.label}>Full Description</span>
@@ -117,36 +222,17 @@ function GuideForm() {
           onChange={(file) => setForm((prev) => ({ ...prev, previewFile: file }))}
         />
 
-        <div className={formStyles.row}>
-          <label className={formStyles.field}>
-            <span className={formStyles.label}>Price (USD)</span>
-            <input
-              type="number"
-              min="0"
-              name="price"
-              required
-              value={form.price}
-              onChange={handleChange}
-              className={formStyles.input}
-            />
-          </label>
-          <label className={formStyles.field}>
-            <span className={formStyles.label}>Sales Platform</span>
-            <input
-              name="salesPlatform"
-              required
-              placeholder="Gumroad, Lemon Squeezy..."
-              value={form.salesPlatform}
-              onChange={handleChange}
-              className={formStyles.input}
-            />
-          </label>
-        </div>
+        <VersionFields
+          label="Short Version"
+          version={form.shortVersion}
+          onChange={(shortVersion) => setForm((prev) => ({ ...prev, shortVersion }))}
+        />
 
-        <label className={formStyles.field}>
-          <span className={formStyles.label}>External Purchase URL</span>
-          <input name="externalUrl" required value={form.externalUrl} onChange={handleChange} className={formStyles.input} />
-        </label>
+        <VersionFields
+          label="Long Version"
+          version={form.longVersion}
+          onChange={(longVersion) => setForm((prev) => ({ ...prev, longVersion }))}
+        />
 
         <label className={`${formStyles.field} ${formStyles.checkboxField}`}>
           <input type="checkbox" name="isPublished" checked={form.isPublished} onChange={handleChange} />

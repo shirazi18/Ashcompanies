@@ -17,18 +17,34 @@ const fileSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const purchaseLinkSchema = new mongoose.Schema(
+  {
+    platform: { type: String, required: true },
+    url: { type: String, required: true },
+  },
+  { _id: false }
+);
+
+const versionSchema = new mongoose.Schema(
+  {
+    price: { type: Number, min: 0 },
+    currency: { type: String, default: 'USD' },
+    purchaseLinks: [purchaseLinkSchema],
+  },
+  { _id: false }
+);
+
 const guideSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
     coverImage: { type: imageSchema, required: true },
-    shortDescription: { type: String, required: true },
+    category: { type: String, trim: true },
+    language: { type: String, default: 'English', trim: true },
     fullDescription: { type: String, required: true },
     previewFile: { type: fileSchema },
-    price: { type: Number, required: true, min: 0 },
-    currency: { type: String, default: 'USD' },
-    salesPlatform: { type: String, required: true },
-    externalUrl: { type: String, required: true },
+    shortVersion: { type: versionSchema },
+    longVersion: { type: versionSchema },
     isPublished: { type: Boolean, default: true },
   },
   { timestamps: true }

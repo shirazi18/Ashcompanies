@@ -52,6 +52,7 @@ const courseSchema = new mongoose.Schema(
     shortDescription: { type: String, required: true },
     fullDescription: { type: String, required: true },
     category: { type: String, required: true },
+    language: { type: String, default: 'English', trim: true },
     level: { type: String, enum: ['Beginner', 'Intermediate', 'Advanced'], required: true },
     duration: { type: String, required: true },
     price: { type: Number, required: true, min: 0 },

@@ -13,6 +13,7 @@ function CourseCard({ course }) {
         <div className={styles.meta}>
           <Badge>{course.category}</Badge>
           <Badge variant="accent">{course.level}</Badge>
+          {course.language && course.language !== 'English' && <Badge>{course.language}</Badge>}
         </div>
 
         <h3 className={styles.title}>{course.title}</h3>

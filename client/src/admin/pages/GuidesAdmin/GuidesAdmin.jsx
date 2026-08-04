@@ -4,6 +4,7 @@ import AdminPageHeader from '../../components/AdminPageHeader';
 import AdminTable from '../../components/AdminTable';
 import tableStyles from '../../components/AdminTable.module.css';
 import { getAllGuidesAdmin, deleteGuide } from '../../../api/guides';
+import { getLowestPrice, getAllPlatforms } from '../../../utils/guideVersions';
 
 const columns = [
   {
@@ -12,8 +13,16 @@ const columns = [
     render: (row) => <img src={row.coverImage.url} alt="" className={tableStyles.thumb} />,
   },
   { key: 'title', label: 'Title' },
-  { key: 'salesPlatform', label: 'Platform' },
-  { key: 'price', label: 'Price', render: (row) => `$${row.price}` },
+  { key: 'category', label: 'Category', render: (row) => row.category || '—' },
+  { key: 'platforms', label: 'Platforms', render: (row) => getAllPlatforms(row).join(', ') || '—' },
+  {
+    key: 'price',
+    label: 'From',
+    render: (row) => {
+      const price = getLowestPrice(row);
+      return price !== null ? `$${price}` : '—';
+    },
+  },
   { key: 'isPublished', label: 'Status', render: (row) => (row.isPublished ? 'Published' : 'Draft') },
 ];
 

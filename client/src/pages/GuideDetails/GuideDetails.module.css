@@ -31,14 +31,18 @@
   font-size: var(--fs-2xl);
 }
 
-.shortDescription {
-  color: var(--color-text-muted);
-  font-size: var(--fs-md);
+.badges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
-.metaRow {
-  font-size: var(--fs-sm);
-  color: var(--color-text-muted);
+.category {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
 }
 
 .fullDescription {
@@ -48,21 +52,50 @@
   white-space: pre-line;
 }
 
-.priceRow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-}
-
-.price {
-  font-size: var(--fs-2xl);
-  font-weight: 700;
-}
-
 .previewBtn {
   align-self: flex-start;
   margin-top: var(--space-2);
+}
+
+.versions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.versionCard {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.versionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.versionLabel {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.price {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+.versionLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 .backLink {

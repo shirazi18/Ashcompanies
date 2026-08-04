@@ -48,6 +48,7 @@ function CourseDetails() {
             <div className={styles.badges}>
               <Badge>{course.category}</Badge>
               <Badge variant="accent">{course.level}</Badge>
+              {course.language && course.language !== 'English' && <Badge>{course.language}</Badge>}
             </div>
             <h1 className={styles.title}>{course.title}</h1>
             <p className={styles.shortDescription}>{course.shortDescription}</p>

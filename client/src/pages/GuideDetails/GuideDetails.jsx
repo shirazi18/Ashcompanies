@@ -1,11 +1,32 @@
 import { useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Button from '../../components/common/Button';
+import Badge from '../../components/common/Badge';
 import EmptyState from '../../components/common/EmptyState';
 import Loader from '../../components/common/Loader';
 import useFetch from '../../hooks/useFetch';
 import { getGuideBySlug, getGuidePreviewUrl } from '../../api/guides';
 import styles from './GuideDetails.module.css';
+
+function VersionCard({ label, version }) {
+  if (!version || typeof version.price !== 'number') return null;
+
+  return (
+    <div className={styles.versionCard}>
+      <div className={styles.versionHeader}>
+        <span className={styles.versionLabel}>{label}</span>
+        <span className={styles.price}>${version.price}</span>
+      </div>
+      <div className={styles.versionLinks}>
+        {(version.purchaseLinks || []).map((link) => (
+          <Button key={link.url} href={link.url} variant="accent" size="sm">
+            Buy on {link.platform}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function GuideDetails() {
   const { slug } = useParams();
@@ -41,27 +62,26 @@ function GuideDetails() {
         </div>
 
         <div className={styles.summary}>
+          {(guide.category || (guide.language && guide.language !== 'English')) && (
+            <div className={styles.badges}>
+              {guide.category && <span className={styles.category}>{guide.category}</span>}
+              {guide.language && guide.language !== 'English' && <Badge>{guide.language}</Badge>}
+            </div>
+          )}
           <h1 className={styles.title}>{guide.title}</h1>
-          <p className={styles.shortDescription}>{guide.shortDescription}</p>
-
-          <div className={styles.metaRow}>
-            <span>Sold on {guide.salesPlatform}</span>
-          </div>
 
           <p className={styles.fullDescription}>{guide.fullDescription}</p>
-
-          <div className={styles.priceRow}>
-            <span className={styles.price}>${guide.price}</span>
-            <Button href={guide.externalUrl} variant="accent" size="md">
-              Buy Full Version
-            </Button>
-          </div>
 
           {guide.previewFile?.url && (
             <Button href={getGuidePreviewUrl(guide.slug)} variant="secondary" size="md" target="_self" className={styles.previewBtn}>
               Download Free Preview
             </Button>
           )}
+
+          <div className={styles.versions}>
+            <VersionCard label="Short Version" version={guide.shortVersion} />
+            <VersionCard label="Long Version" version={guide.longVersion} />
+          </div>
         </div>
       </div>
     </section>

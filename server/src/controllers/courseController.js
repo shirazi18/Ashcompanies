@@ -16,12 +16,13 @@ async function uniqueSlug(title, excludeId) {
 }
 
 const getCourses = asyncHandler(async (req, res) => {
-  const { featured, category, level } = req.query;
+  const { featured, category, level, language } = req.query;
   const filter = { isPublished: true };
 
   if (featured === 'true') filter.isFeatured = true;
   if (category) filter.category = category;
   if (level) filter.level = level;
+  if (language) filter.language = language;
 
   const courses = await Course.find(filter).sort({ createdAt: -1 });
   res.json(courses);

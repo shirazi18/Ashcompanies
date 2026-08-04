@@ -16,7 +16,12 @@ async function uniqueSlug(title, excludeId) {
 }
 
 const getGuides = asyncHandler(async (req, res) => {
-  const guides = await Guide.find({ isPublished: true }).sort({ createdAt: -1 });
+  const { category, language } = req.query;
+  const filter = { isPublished: true };
+  if (category) filter.category = category;
+  if (language) filter.language = language;
+
+  const guides = await Guide.find(filter).sort({ createdAt: -1 });
   res.json(guides);
 });
 

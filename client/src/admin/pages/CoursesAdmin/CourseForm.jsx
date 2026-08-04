@@ -17,6 +17,7 @@ const emptyForm = {
   shortDescription: '',
   fullDescription: '',
   category: '',
+  language: 'English',
   level: 'Beginner',
   duration: '',
   price: 0,
@@ -227,6 +228,17 @@ function CourseForm() {
 
         <div className={formStyles.row}>
           <label className={formStyles.field}>
+            <span className={formStyles.label}>Language</span>
+            <input
+              name="language"
+              required
+              placeholder="e.g. English, Turkish, German..."
+              value={form.language}
+              onChange={handleChange}
+              className={formStyles.input}
+            />
+          </label>
+          <label className={formStyles.field}>
             <span className={formStyles.label}>Duration</span>
             <input
               name="duration"
@@ -237,6 +249,9 @@ function CourseForm() {
               className={formStyles.input}
             />
           </label>
+        </div>
+
+        <div className={formStyles.row}>
           <label className={formStyles.field}>
             <span className={formStyles.label}>Price (USD)</span>
             <input

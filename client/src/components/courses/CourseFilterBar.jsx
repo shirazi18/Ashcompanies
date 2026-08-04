@@ -1,6 +1,16 @@
 import styles from './CourseFilterBar.module.css';
 
-function CourseFilterBar({ categories, levels, activeCategory, activeLevel, onCategoryChange, onLevelChange }) {
+function CourseFilterBar({
+  categories,
+  levels,
+  languages,
+  activeCategory,
+  activeLevel,
+  activeLanguage,
+  onCategoryChange,
+  onLevelChange,
+  onLanguageChange,
+}) {
   return (
     <div className={styles.bar}>
       <div className={styles.group}>
@@ -42,6 +52,28 @@ function CourseFilterBar({ categories, levels, activeCategory, activeLevel, onCa
           </button>
         ))}
       </div>
+
+      {languages.length > 1 && (
+        <div className={styles.group}>
+          <button
+            type="button"
+            className={`${styles.pill} ${activeLanguage === 'All' ? styles.pillActive : ''}`}
+            onClick={() => onLanguageChange('All')}
+          >
+            All Languages
+          </button>
+          {languages.map((language) => (
+            <button
+              key={language}
+              type="button"
+              className={`${styles.pill} ${activeLanguage === language ? styles.pillActive : ''}`}
+              onClick={() => onLanguageChange(language)}
+            >
+              {language}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
