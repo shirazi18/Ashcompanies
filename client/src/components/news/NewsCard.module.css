@@ -5,12 +5,13 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--color-surface);
-  transition: border-color var(--transition-base), transform var(--transition-base);
+  transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .card:hover {
-  border-color: var(--color-grey-300);
-  transform: translateY(-3px);
+  border-color: var(--color-accent-light);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
 }
 
 .imageWrap {
@@ -23,6 +24,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.card:hover .image {
+  transform: scale(1.06);
 }
 
 .body {
@@ -52,4 +58,11 @@
   font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--color-accent);
+  transition: transform var(--transition-fast);
+  display: inline-block;
+  width: fit-content;
+}
+
+.card:hover .link {
+  transform: translateX(4px);
 }

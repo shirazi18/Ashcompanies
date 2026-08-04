@@ -22,7 +22,7 @@ const reasons = [
 
 function WhyChooseUs() {
   return (
-    <section className="section">
+    <section className={`section ${styles.section}`}>
       <div className="container">
         <SectionHeading eyebrow="Why Ash Academy" title="A better way to learn" align="center" />
         <div className={styles.grid}>

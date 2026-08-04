@@ -7,7 +7,7 @@
   font-weight: 600;
   white-space: nowrap;
   transition: background-color var(--transition-fast), color var(--transition-fast),
-    border-color var(--transition-fast), transform var(--transition-fast);
+    border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .btn:active {
@@ -32,6 +32,8 @@
 
 .primary:hover {
   background: var(--color-ink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .secondary {
@@ -42,6 +44,8 @@
 
 .secondary:hover {
   border-color: var(--color-black);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 
 .accent {
@@ -53,6 +57,8 @@
 .accent:hover {
   background: var(--color-accent-dark);
   border-color: var(--color-accent-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-accent);
 }
 
 .ghost {

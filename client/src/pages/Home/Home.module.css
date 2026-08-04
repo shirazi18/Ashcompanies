@@ -5,9 +5,16 @@
 }
 
 .viewAllLink {
+  display: inline-block;
   font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--color-accent);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.viewAllLink:hover {
+  color: var(--color-accent-dark);
+  transform: translateX(4px);
 }
 
 .teamGrid {
