@@ -6,6 +6,7 @@ import SocialStrip from '../../components/home/SocialStrip';
 import ContactCTA from '../../components/home/ContactCTA';
 import SectionHeading from '../../components/common/SectionHeading';
 import CourseGrid from '../../components/courses/CourseGrid';
+import GuideGrid from '../../components/guides/GuideGrid';
 import TeamMemberCard from '../../components/team/TeamMemberCard';
 import NewsCard from '../../components/news/NewsCard';
 import EventCard from '../../components/events/EventCard';
@@ -13,14 +14,16 @@ import Loader from '../../components/common/Loader';
 import EmptyState from '../../components/common/EmptyState';
 import useFetch from '../../hooks/useFetch';
 import { getCourses } from '../../api/courses';
+import { getGuides } from '../../api/guides';
 import { getTeam } from '../../api/team';
 import { getNews } from '../../api/news';
 import { getEvents } from '../../api/events';
 import styles from './Home.module.css';
 
 async function loadHomeData() {
-  const [featuredCourses, team, news, events] = await Promise.all([
+  const [featuredCourses, guides, team, news, events] = await Promise.all([
     getCourses({ featured: true }),
+    getGuides(),
     getTeam(),
     getNews(),
     getEvents(),
@@ -28,6 +31,7 @@ async function loadHomeData() {
 
   return {
     featuredCourses,
+    latestGuides: guides.slice(0, 3),
     team,
     latestNews: news.slice(0, 3),
     upcomingEvents: events.slice(0, 3),
@@ -57,6 +61,28 @@ function Home() {
               View All Courses →
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHeading
+            eyebrow="PDF Guides"
+            title="Latest Guides"
+            description="Downloadable resources — preview free, then get the full version."
+          />
+          {loading && <Loader />}
+          {data && data.latestGuides.length === 0 && <EmptyState title="No guides yet" />}
+          {data && data.latestGuides.length > 0 && (
+            <>
+              <GuideGrid guides={data.latestGuides} />
+              <div className={styles.viewAll}>
+                <Link to="/guides" className={styles.viewAllLink}>
+                  View All Guides →
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </section>
 

@@ -8,16 +8,17 @@
 .media {
   border-radius: var(--radius-lg);
   overflow: hidden;
-  aspect-ratio: 16 / 9;
   background: var(--color-grey-100);
   position: sticky;
   top: calc(var(--header-height) + var(--space-4));
+  display: flex;
+  justify-content: center;
 }
 
 .coverImage {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-height: 70vh;
+  object-fit: contain;
 }
 
 .summary {
@@ -44,6 +45,7 @@
   color: var(--color-ink);
   line-height: 1.7;
   margin-top: var(--space-2);
+  white-space: pre-line;
 }
 
 .priceRow {

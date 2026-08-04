@@ -83,6 +83,7 @@
 .blockText {
   color: var(--color-text-muted);
   max-width: 70ch;
+  white-space: pre-line;
 }
 
 .checkList {
