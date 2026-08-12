@@ -1,9 +1,11 @@
 import Button from '../common/Button';
+import FloatingIcons from './FloatingIcons';
 import styles from './Hero.module.css';
 
 function Hero() {
   return (
     <section className={styles.hero}>
+      <FloatingIcons />
       <div className={`container ${styles.inner}`}>
         <span className={styles.eyebrow}>Video Courses by Ash Academy</span>
         <h1 className={styles.headline}>Learn the skills that move your career forward.</h1>
